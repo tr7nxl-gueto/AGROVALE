@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="content-section mt-4">
+        <form method="POST" action="">
+            {{ form.hidden_tag() }}
+            <fieldset class="form-group">
+                <legend class="border-bottom mb-4">Criar Nova Conta</legend>
+                <div class="mb-3">
+                    {{ form.nome.label(class="form-label") }}
+                    {% if form.nome.errors %}
+                        {{ form.nome(class="form-control is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.nome.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.nome(class="form-control") }}
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    {{ form.email.label(class="form-label") }}
+                    {% if form.email.errors %}
+                        {{ form.email(class="form-control is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.email.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.email(class="form-control") }}
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    {{ form.cargo.label(class="form-label") }}
+                    {% if form.cargo.errors %}
+                        {{ form.cargo(class="form-control is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.cargo.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.cargo(class="form-control") }}
+                    {% endif %}
+                </div>
+                 <div class="mb-3">
+                    {{ form.setor.label(class="form-label") }}
+                    {% if form.setor.errors %}
+                        {{ form.setor(class="form-control is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.setor.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.setor(class="form-control") }}
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    {{ form.password.label(class="form-label") }}
+                    {% if form.password.errors %}
+                        {{ form.password(class="form-control is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.password.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.password(class="form-control") }}
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    {{ form.confirm_password.label(class="form-label") }}
+                    {% if form.confirm_password.errors %}
+                        {{ form.confirm_password(class="form-control is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.confirm_password.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.confirm_password(class="form-control") }}
+                    {% endif %}
+                </div>
+            </fieldset>
+            <div class="mt-4">
+                {{ form.submit(class="btn btn-success") }}
+            </div>
+        </form>
+        <div class="border-top pt-3 mt-3">
+            <small class="text-muted">
+                Já tem uma conta? <a class="ms-2" href="{{ url_for('main.login') }}">Faça Login</a>
+            </small>
+        </div>
+    </div>
+{% endblock content %}

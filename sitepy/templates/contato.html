@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="container mt-4 content-section">
+        <h1 class="mb-4">Entre em Contato com a AgroVale S.A.</h1>
+        <p class="lead">Teremos prazer em responder às suas dúvidas e receber suas sugestões.</p>
+        <hr>
+        <div class="row">
+            <div class="col-md-6">
+                <h4 class="mb-3">Informações de Contato</h4>
+                <address>
+                    <strong>AgroVale S.A.</strong><br>
+                    Zona Rural, S/N<br>
+                    Interior do Tocantins, Brasil<br>
+                    <abbr title="Phone">P:</abbr> (63) 99999-9999
+                </address>
+                <address>
+                    <strong>Email:</strong><br>
+                    <a href="mailto:contato@agrovale.com.br">contato@agrovale.com.br</a>
+                </address>
+            </div>
+            <div class="col-md-6">
+                <h4 class="mb-3">Envie-nos uma Mensagem</h4>
+                <form>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Nome</label>
+                        <input type="text" class="form-control" id="name" placeholder="Seu nome">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="seu@email.com">
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Mensagem</label>
+                        <textarea class="form-control" id="message" rows="5" placeholder="Sua mensagem"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

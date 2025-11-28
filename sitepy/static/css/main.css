@@ -1,0 +1,86 @@
+body {
+    padding-top: 5rem; /* Ajuste para navbar fixa */
+    background-color: #f8f9fa;
+    color: #343a40;
+}
+
+.site-header .navbar-nav .nav-link {
+    color: #c8e6c9; /* Cor do texto dos links da navbar */
+}
+
+.site-header .navbar-nav .nav-link:hover {
+    color: #ffffff; /* Cor do texto dos links da navbar ao passar o mouse */
+}
+
+.content-section {
+    background: #ffffff;
+    padding: 20px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.form-control:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+.btn-primary {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+.btn-primary:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border-color: #bee5eb;
+}
+
+.card {
+    margin-bottom: 20px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.card-header {
+    background-color: #e9ecef;
+    border-bottom: 1px solid #dee2e6;
+    font-weight: bold;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.table thead th {
+    background-color: #343a40;
+    color: white;
+    border-bottom: 2px solid #dee2e6;
+}
+
+footer {
+    padding: 20px 0;
+    margin-top: 40px;
+    color: #6c757d;
+    text-align: center;
+    background-color: #e9ecef;
+    border-top: 1px solid #dee2e6;
+}

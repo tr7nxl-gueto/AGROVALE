@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="content-section mt-4">
+        <h1 class="mb-4">Máquinas Agrícolas</h1>
+        <p>
+            <a class="btn btn-success" href="{{ url_for('main.new_machine') }}">Adicionar Nova Máquina</a>
+        </p>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Código</th>
+                        <th>Setor</th>
+                        <th>Status</th>
+                        <th>Aquisição</th>
+                        <th>Responsável</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for machine in machines %}
+                        <tr>
+                            <td>{{ machine.id }}</td>
+                            <td>{{ machine.nome }}</td>
+                            <td>{{ machine.codigo }}</td>
+                            <td>{{ machine.setor }}</td>
+                            <td>{{ machine.status }}</td>
+                            <td>{{ machine.data_aquisicao.strftime('%d/%m/%Y') }}</td>
+                            <td>
+                                {% if machine.responsavel %}
+                                    {{ machine.responsavel.nome }}
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a class="btn btn-sm btn-outline-primary" href="{{ url_for('main.update_machine', machine_id=machine.id) }}">Editar</a>
+                                <form action="{{ url_for('main.delete_machine', machine_id=machine.id) }}" method="POST" style="display: inline;">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Tem certeza que deseja excluir esta máquina?')">Excluir</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="8">Nenhuma máquina cadastrada.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock content %}

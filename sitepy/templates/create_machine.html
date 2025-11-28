@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="content-section mt-4">
+        <form method="POST" action="">
+            {{ form.hidden_tag() }}
+            <fieldset class="form-group">
+                <legend class="border-bottom mb-4">
+                    {% if machine %}
+                        Atualizar Máquina: {{ machine.nome }}
+                    {% else %}
+                        Nova Máquina
+                    {% endif %}
+                </legend>
+                <div class="mb-3">
+                    {{ form.nome.label(class="form-label") }}
+                    {% if form.nome.errors %}
+                        {{ form.nome(class="form-control is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.nome.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.nome(class="form-control") }}
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    {{ form.codigo.label(class="form-label") }}
+                    {% if form.codigo.errors %}
+                        {{ form.codigo(class="form-control is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.codigo.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.codigo(class="form-control") }}
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    {{ form.setor.label(class="form-label") }}
+                    {% if form.setor.errors %}
+                        {{ form.setor(class="form-select is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.setor.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.setor(class="form-select") }}
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    {{ form.status.label(class="form-label") }}
+                    {% if form.status.errors %}
+                        {{ form.status(class="form-select is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.status.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.status(class="form-select") }}
+                    {% endif %}
+                </div>
+                 <div class="mb-3">
+                    {{ form.responsavel.label(class="form-label") }}
+                    {% if form.responsavel.errors %}
+                        {{ form.responsavel(class="form-select is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.responsavel.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.responsavel(class="form-select") }}
+                    {% endif %}
+                </div>
+            </fieldset>
+            <div class="mt-4">
+                {{ form.submit(class="btn btn-success") }}
+            </div>
+        </form>
+    </div>
+{% endblock content %}
